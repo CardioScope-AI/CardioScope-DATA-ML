@@ -75,6 +75,10 @@ Forest chargé par le backend. Pour lancer la comparaison dans Docker :
 docker run --rm --mount "type=bind,source=.,target=/workspace" cardioscope-ml:dev python scripts/compare_models.py
 ```
 
+L'expérience SVM avec noyau RBF est décrite dans le
+[guide technique SVM RBF](docs/svm-rbf.md). Elle conserve un artefact distinct
+et ne remplace pas le Random Forest de l'application.
+
 ## Audit des données et Définition de la cible (Carte 02)
 
 - **Source** : UCI Machine Learning Repository - Heart Disease (Cleveland). Fichier brut `processed.cleveland.data` (récupéré le 11/11/2026).
