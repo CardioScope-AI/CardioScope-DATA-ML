@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "model_version": "lr-cleveland-v1",
+  "artifact_sha256": "71c88d55ad1c484a8f5e1b3d861c5332483ae79e33b92ce88e818d066cda1ab9",
+  "metadata_sha256": "b6edbe04b262f819a2a0c22fde34e522d87cfa80b043639b4c92f60471cdd48f",
+  "test_evaluation_sha256": "c4ff2371d2e24ac1ebf48871e658b0451634284d3071ee6110ed4020ff92fa04",
+  "limitations": [
+    "Démonstrateur pédagogique ; ceci ne constitue pas un diagnostic médical.",
+    "Utiliser uniquement des profils fictifs.",
+    "Dataset historique Cleveland de 303 observations ; absence de validation externe démontrée.",
+    "La classe 0 ou 1 ne prédit pas un risque à 5 ou 10 ans ; des erreurs sont possibles.",
+    "Probabilités non calibrées et performances par sous-groupe non établies.",
+    "Le modèle ne se réentraîne pas automatiquement à partir des nouvelles données ou des simulations enregistrées."
+  ]
+}
