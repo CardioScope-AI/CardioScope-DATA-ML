@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "model": "LogisticRegression",
+  "model_version": "lr-cleveland-v1",
+  "dataset": "Cleveland",
+  "dataset_sha256": "a74b7efa387bc9d108d7d0115d831fe9b414b29ae7124f331b622b4efa0427c8",
+  "test_samples": 61,
+  "positive_class": "1 = présence de pathologie",
+  "threshold": 0.5,
+  "confusion_matrix": {
+    "true_negative": 28,
+    "false_positive": 5,
+    "false_negative": 2,
+    "true_positive": 26
+  },
+  "metrics": {
+    "accuracy": 0.8852,
+    "precision": 0.8387,
+    "recall": 0.9286,
+    "specificity": 0.8485,
+    "f1": 0.8814,
+    "roc_auc": 0.9665
+  },
+  "report_only": false
+}

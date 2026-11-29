@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "evidence_kind": "evaluation_report",
+  "model_version": "lr-cleveland-report-v2",
+  "dataset_sha256": "a74b7efa387bc9d108d7d0115d831fe9b414b29ae7124f331b622b4efa0427c8",
+  "files": {
+    "metadata.json": "699b7d549000f64766567b4bc1d4197b9e3504f19ced00ea6b5d3def202aa7a3",
+    "evaluation.json": "7b714954e3b6293a79f164b4ef7754250f8dcc4b37f8195a2c68eb802642b25a",
+    "card.json": "425f5e12dc62da61160d6b511de838b1604f4c1135303d7bb23de86b80ad8c65"
+  }
+}

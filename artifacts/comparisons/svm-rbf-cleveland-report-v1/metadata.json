@@ -1,0 +1,62 @@
+{
+    "model": "SVM",
+    "kernel": "rbf",
+    "dataset": "Cleveland",
+    "dataset_sha256": "a74b7efa387bc9d108d7d0115d831fe9b414b29ae7124f331b622b4efa0427c8",
+    "best_params": {
+        "classifier__C": 100,
+        "classifier__gamma": 0.001
+    },
+    "param_grid": {
+        "classifier__C": [
+            0.1,
+            1,
+            10,
+            100
+        ],
+        "classifier__gamma": [
+            0.001,
+            0.01,
+            0.1,
+            1
+        ]
+    },
+    "cv_folds": 5,
+    "random_state": 42,
+    "shuffle": true,
+    "stratified": true,
+    "selection_metric": "f1",
+    "test_size": 0.2,
+    "train_samples": 242,
+    "test_samples": 61,
+    "cv_scores": {
+        "accuracy": {
+            "mean": 0.8306972789115648,
+            "std": 0.029358785954805112
+        },
+        "precision": {
+            "mean": 0.8440646877987031,
+            "std": 0.027593763142173003
+        },
+        "recall": {
+            "mean": 0.7743083003952569,
+            "std": 0.08225143542747551
+        },
+        "f1": {
+            "mean": 0.8050038850038851,
+            "std": 0.04666564980142423
+        },
+        "roc_auc": {
+            "mean": 0.8914124522820174,
+            "std": 0.01984806751028801
+        }
+    },
+    "versions": {
+        "python": "3.13.7",
+        "scikit-learn": "1.6.1",
+        "pandas": "2.2.3",
+        "joblib": "1.4.2",
+        "numpy": "2.2.6",
+        "scipy": "1.15.3"
+    }
+}

@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "model_version": "lr-cleveland-report-v2",
+  "artifact_sha256": null,
+  "model_name": "LogisticRegression",
+  "dataset": "UCI Heart Disease / Cleveland",
+  "features": [
+    "age",
+    "sex",
+    "cp",
+    "trestbps",
+    "chol",
+    "fbs",
+    "restecg",
+    "thalach",
+    "exang",
+    "oldpeak",
+    "slope",
+    "ca",
+    "thal"
+  ],
+  "target": {
+    "0": "absence",
+    "1": "présence"
+  },
+  "evidence_kind": "evaluation_report",
+  "evaluation": {
+    "train_samples": 242,
+    "test_samples": 61,
+    "cv_folds": 5,
+    "cv_metrics": {
+      "accuracy": 0.8471,
+      "precision": 0.8768,
+      "recall": 0.7834,
+      "f1": 0.8245,
+      "roc_auc": 0.9025,
+      "specificity": null
+    },
+    "test_metrics": {
+      "accuracy": 0.8852,
+      "precision": 0.8387,
+      "recall": 0.9286,
+      "f1": 0.8814,
+      "roc_auc": 0.9665,
+      "specificity": 0.8485
+    },
+    "confusion_matrix": {
+      "true_negative": 28,
+      "false_positive": 5,
+      "false_negative": 2,
+      "true_positive": 26
+    }
+  },
+  "limitations": [
+    "Démonstrateur pédagogique ; profils fictifs uniquement, sans validation clinique externe.",
+    "Fiche issue des rapports publiés par l’équipe ; aucun pipeline sauvegardé n’est associé à cette fiche.",
+    "La classe prédite ne représente pas un risque à 5 ou 10 ans."
+  ]
+}

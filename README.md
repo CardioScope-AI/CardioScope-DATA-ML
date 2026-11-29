@@ -2,7 +2,22 @@
 
 Dataset, préparation des données, entraînement et évaluation du futur modèle. Le notebook charge les données locales et prépare la séparation. Le pipeline est construit séparément dans `scripts/pipeline.py`. Aucun entraînement ni téléchargement ne se déclenche automatiquement.
 
+## Modèle actif : régression logistique
+
+L’équipe a retenu la régression logistique. `python -m scripts.train_logistic_release`
+entraîne le pipeline sur les 242 profils réservés à l’entraînement et publie
+`artifacts/releases/lr-cleveland-v1` après vérification des scores CV/test publiés.
+Exécuter dans l’environnement Linux épinglé. Le script refuse toute réécriture
+d’une release existante. Transférer le dossier complet, incluant le joblib hors Git,
+pour déployer ; voir [la procédure APP](../CardioScope-APP/docs/modele-actif-logistique.md).
+
 ## Expérience XGBoost
+
+Les rapports SVM et logistique peuvent être publiés pour l’interface sans
+inventer d’artefact de modèle : `python -m scripts.export_comparison_reports --kind svm_rbf`
+et `python -m scripts.export_comparison_reports --kind logistic_regression`.
+Les bundles immuables sont dans `artifacts/comparisons/`. La logistique conserve
+ses seuls scores CV ; aucun score test n’est calculé par cette publication.
 
 Le [guide XGBoost](docs/xgboost.md) décrit l’entraînement et l’évaluation séparés :
 `python -m scripts.train_xgboost`. Les exports sont écrits dans `artifacts/xgboost/`.

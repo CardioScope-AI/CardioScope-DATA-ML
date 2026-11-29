@@ -1,0 +1,94 @@
+{
+  "schema_version": 1,
+  "model": "LogisticRegression",
+  "model_version": "lr-cleveland-report-v1",
+  "report_only": true,
+  "pipeline_exported": false,
+  "parameters": {
+    "C": 1.0,
+    "max_iter": 1000,
+    "random_state": 42
+  },
+  "dataset": "Cleveland",
+  "dataset_sha256": "a74b7efa387bc9d108d7d0115d831fe9b414b29ae7124f331b622b4efa0427c8",
+  "features": [
+    "age",
+    "sex",
+    "cp",
+    "trestbps",
+    "chol",
+    "fbs",
+    "restecg",
+    "thalach",
+    "exang",
+    "oldpeak",
+    "slope",
+    "ca",
+    "thal"
+  ],
+  "target": {
+    "name": "num",
+    "definition": "0 si num == 0 ; 1 si num > 0"
+  },
+  "split": {
+    "test_size": 0.2,
+    "random_state": 42,
+    "stratify": true
+  },
+  "train_samples": 242,
+  "test_samples": 61,
+  "cv_folds": 5,
+  "cv_random_state": 42,
+  "cv_metrics": {
+    "accuracy": 0.8471,
+    "precision": 0.8768,
+    "recall": 0.7834,
+    "f1": 0.8245,
+    "roc_auc": 0.9025
+  },
+  "cv_details": {
+    "accuracy": {
+      "mean": 0.8471,
+      "std": 0.01
+    },
+    "precision": {
+      "mean": 0.8768,
+      "std": 0.0542
+    },
+    "recall": {
+      "mean": 0.7834,
+      "std": 0.0459
+    },
+    "f1": {
+      "mean": 0.8245,
+      "std": 0.0069
+    },
+    "roc_auc": {
+      "mean": 0.9025,
+      "std": 0.0144
+    }
+  },
+  "test_metrics": {
+    "accuracy": 0.8852,
+    "precision": 0.8387,
+    "recall": 0.9286,
+    "specificity": 0.8485,
+    "f1": 0.8814,
+    "roc_auc": 0.9665
+  },
+  "confusion_matrix": {
+    "true_negative": 28,
+    "false_positive": 5,
+    "false_negative": 2,
+    "true_positive": 26
+  },
+  "selection": "Paramètres fixes ; test réservé utilisé uniquement pour l'évaluation finale.",
+  "versions": {
+    "python": "3.13.7",
+    "numpy": "2.2.6",
+    "scipy": "1.15.3",
+    "pandas": "2.2.3",
+    "scikit-learn": "1.6.1",
+    "joblib": "1.4.2"
+  }
+}

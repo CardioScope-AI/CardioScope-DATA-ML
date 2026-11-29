@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "evidence_kind": "evaluation_report",
+  "model_version": "svm-rbf-cleveland-report-v1",
+  "dataset_sha256": "a74b7efa387bc9d108d7d0115d831fe9b414b29ae7124f331b622b4efa0427c8",
+  "files": {
+    "metadata.json": "b69c435966fc450f301329058d96fc6d37c0cb8ec48dbc71dd0453153fe48ac6",
+    "evaluation.json": "1dea6d43c2da48b81f853f5c0563ce212d3cfd1df2945fd14880e0773fa9e7df",
+    "card.json": "90de9db534d76d31d6e2af0a7f1efa34848101b8b165ab1a4b685e6588f58fc2"
+  }
+}

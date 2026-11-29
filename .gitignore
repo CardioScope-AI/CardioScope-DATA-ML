@@ -5,6 +5,8 @@ __pycache__/
 .ipynb_checkpoints/
 artifacts/*.joblib
 artifacts/**/*.joblib
+artifacts/comparisons/.report-*/
+artifacts/comparisons/.*.lock
 artifacts/releases/*/*.joblib
 artifacts/releases/.release-*/
 artifacts/releases/.*.lock

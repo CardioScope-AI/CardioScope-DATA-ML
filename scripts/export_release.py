@@ -16,6 +16,7 @@ import numpy as np
 import pandas as pd
 from sklearn.base import clone
 from sklearn.ensemble import RandomForestClassifier
+from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import (
     accuracy_score,
     confusion_matrix,
@@ -181,7 +182,7 @@ def verify_snapshot(snapshot, dataset):
 
     # Vérifier le modèle, le dataset, les variables et le protocole connus.
     if (
-        metadata["model"] != "RandomForestClassifier"
+        metadata["model"] not in ("RandomForestClassifier", "LogisticRegression")
         or metadata["dataset"] != "Cleveland"
         or report["dataset"] != "Cleveland"
         or metadata["features"] != FEATURES
@@ -232,12 +233,20 @@ def verify_snapshot(snapshot, dataset):
     pipeline = joblib.load(BytesIO(snapshot["pipeline.joblib"]))
     classifier = pipeline.named_steps["classifier"]
 
+    logistic = metadata['model'] == 'LogisticRegression'
+    configuration_matches = (
+        isinstance(classifier, LogisticRegression)
+        and classifier.C == 1.0 and classifier.max_iter == 1000
+        and classifier.solver == 'lbfgs' and classifier.random_state == 42
+    ) if logistic else (
+        isinstance(classifier, RandomForestClassifier)
+        and classifier.n_estimators == metadata['n_estimators']
+        and classifier.random_state == metadata['random_state']
+    )
     if (
-        not isinstance(classifier, RandomForestClassifier)
+        not configuration_matches
         or list(pipeline.feature_names_in_) != FEATURES
         or not np.array_equal(classifier.classes_, [0, 1])
-        or classifier.n_estimators != metadata["n_estimators"]
-        or classifier.random_state != metadata["random_state"]
     ):
         raise ValueError("Pipeline does not match metadata")
 
