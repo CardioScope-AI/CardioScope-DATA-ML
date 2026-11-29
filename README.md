@@ -65,11 +65,14 @@ prétraitement est appris à l'intérieur de chaque pli. La régression logistiq
 impute et standardise les variables numériques, impute et encode les catégories,
 puis utilise `LogisticRegression(max_iter=1000, random_state=42)`. Les moyennes
 et écarts-types d'accuracy, précision, rappel, F1 et ROC-AUC sont enregistrés dans
-`artifacts/model_comparison.json`.
-
-Le test réservé de 61 profils n'est pas utilisé pour cette comparaison ni pour
-choisir le modèle. Le script ne remplace et ne réentraîne pas l'artefact Random
-Forest chargé par le backend. Pour lancer la comparaison dans Docker :
+`artifacts/model_comparison.json`. Après cette comparaison CV, le script ajuste
+la régression logistique aux réglages fixes sur les 242 profils d'entraînement
+et l'évalue une seule fois sur les 61 profils réservés. Le rapport est publié
+dans `artifacts/logistic_regression/metadata.json` et
+`artifacts/logistic_regression/test_evaluation.json`, sous la version
+`lr-cleveland-report-v1`. Aucun pipeline logistique n'est exporté et le script
+ne remplace pas le Random Forest chargé par le backend. Le test final ne sert
+pas à régler ou choisir les paramètres. Pour lancer la comparaison dans Docker :
 
 ```text
 docker run --rm --mount "type=bind,source=.,target=/workspace" cardioscope-ml:dev python scripts/compare_models.py
